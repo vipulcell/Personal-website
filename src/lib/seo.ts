@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
+import { mapUrl, site } from "@/lib/site";
 
 export const absoluteUrl = (path: string) => `${site.url}${path}`;
 
@@ -33,6 +33,7 @@ export function organizationJsonLd() {
     name: site.name,
     url: site.url,
     description: site.description,
+    hasMap: mapUrl,
     ...(site.phone && { telephone: site.phone }),
     ...(site.email && { email: site.email }),
     address: {

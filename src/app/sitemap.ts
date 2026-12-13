@@ -6,7 +6,7 @@ import { staticPages } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
-    ...staticPages.map((p) => p.path),
+    ...staticPages.filter((p) => !p.noindex).map((p) => p.path),
     ...categories.map((c) => `/products/${c.slug}`),
     ...products.map((p) => `/products/${p.categorySlug}/${p.slug}`),
   ];

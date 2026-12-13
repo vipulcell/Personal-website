@@ -3,6 +3,10 @@ import { Schibsted_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactProvider } from "@/components/contact/ContactProvider";
+import { ContactCard } from "@/components/contact/ContactCard";
+import { EnquireButton } from "@/components/contact/EnquireButton";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -16,9 +20,7 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   verification: { google: site.googleVerification },
-  robots: site.indexable
-    ? { index: true, follow: true }
-    : { index: false, follow: false },
+  robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = { themeColor: site.themeColor };
@@ -30,7 +32,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
-        <ContactProvider>{children}</ContactProvider>
+        <ContactProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <EnquireButton label="Contact" className="btn tab" />
+          <ContactCard />
+        </ContactProvider>
         {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
