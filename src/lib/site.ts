@@ -38,8 +38,8 @@ export const staticPages: StaticPage[] = [
   { path: "/industries", title: "Industries We Serve", h1: "Industries we supply", description: "Raw materials for pharmaceutical manufacturers, food producers and laboratories." },
   { path: "/quality", title: "Quality & Compliance", h1: "Quality and compliance", description: "Licences, registrations and documentation available with our materials." },
   { path: "/warehouse", title: "Warehouse & Dispatch", h1: "Warehouse", description: "Our godown in Chennai: storage, handling and dispatch." },
-  { path: "/privacy", title: "Privacy Policy", h1: "Privacy", description: "How Vipul Chems uses the details you send through this website.", noindex: true },
-  { path: "/terms", title: "Terms of Use", h1: "Terms", description: "Terms for using the Vipul Chems website.", noindex: true },
+  { path: "/privacy", title: "Privacy and Cookies Policy", h1: "Privacy and cookies policy", description: "How Vipul Chems collects, uses and protects personal information, and how cookies on this website work.", noindex: true },
+  { path: "/terms", title: "Terms and Conditions", h1: "Terms and conditions", description: "Terms for using the Vipul Chems website and for enquiries, quotations and supply of materials.", noindex: true },
   { path: "/members", title: "Memberships", h1: "Members", description: "Trade associations and industry bodies that Vipul Chems belongs to.", noindex: true },
 ];
 
@@ -54,3 +54,6 @@ export const addressLine = `${site.address.street}, ${site.address.locality}, ${
 export const mapQuery =
   "Vipul Chems, New No. 104, Old 12, Nyniappa Naicken St, Rattan Bazaar, Park Town, Chennai, Tamil Nadu 600003";
 export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+
+export const legalName = "Vipul Chems, a sole proprietorship of Vipul Jain";
+export const legalUpdated = "13 December 2026";

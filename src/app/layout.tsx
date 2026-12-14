@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk, IBM_Plex_Mono } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactProvider } from "@/components/contact/ContactProvider";
 import { ContactCard } from "@/components/contact/ContactCard";
 import { EnquireButton } from "@/components/contact/EnquireButton";
+import { AnalyticsGate } from "@/components/consent/AnalyticsGate";
+import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { Header } from "@/components/layout/Header";
+import { CompactBar } from "@/components/layout/CompactBar";
+import { MenuProvider } from "@/components/layout/MenuProvider";
+import { MobileMenu } from "@/components/layout/MobileMenu";
 import { Footer } from "@/components/layout/Footer";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -26,20 +30,24 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: site.themeColor };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
   return (
     <html lang="en-IN" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <ContactProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <EnquireButton label="Contact" className="btn tab" />
-          <ContactCard />
+          <MenuProvider>
+            <CompactBar />
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+            <EnquireButton label="Contact" className="btn tab" />
+            <MobileMenu />
+            <ContactCard />
+          </MenuProvider>
         </ContactProvider>
-        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+        <AnalyticsGate />
+        <ConsentBanner />
       </body>
     </html>
   );
