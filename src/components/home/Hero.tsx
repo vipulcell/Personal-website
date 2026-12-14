@@ -13,8 +13,8 @@ export function Hero() {
         <rect width="300" height="300" fill="url(#h)" />
       </svg>
       <div className="w">
-        <h1>Raw materials you can plan production around</h1>
-        <p>Supplying pharmaceutical, food and laboratory buyers from Chennai for 30+ years.</p>
+        <h1>Raw materials you can<br /> plan production around</h1>
+        <p>Supplying pharmaceutical, food and laboratory buyers from<br /> Chennai for 30+ years.</p>
         <div className="acts">
           <QuoteButton />
           <Link href="/products">Browse products</Link>
