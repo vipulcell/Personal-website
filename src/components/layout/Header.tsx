@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { EnquireButton } from "@/components/contact/EnquireButton";
 import { NavLinks } from "./NavLinks";
 import { MenuButton } from "./MenuButton";
@@ -8,7 +9,9 @@ export function Header() {
   return (
     <header className="dark">
       <div className="w">
-        <Link className="mark" href="/">{site.name}</Link>
+        <Link className="mark" href="/">
+          <Image src="/logo.svg" alt={site.name} width={723} height={270} />
+        </Link>
         <NavLinks />
         <EnquireButton label="Contact" className="btn" />
         <MenuButton />

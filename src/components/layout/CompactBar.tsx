@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useSyncExternalStore } from "react";
 import { MenuButton } from "./MenuButton";
 import { site } from "@/lib/site";
@@ -19,7 +20,9 @@ export function CompactBar() {
   return (
     <div className={`compact${on ? " on" : ""}`} aria-hidden={!on}>
       <div className="w">
-        <Link className="mark" href="/" tabIndex={on ? 0 : -1}>{site.name}</Link>
+        <Link className="mark" href="/" tabIndex={on ? 0 : -1}>
+          <Image src="/logo.svg" alt={site.name} width={723} height={270} />
+        </Link>
         <MenuButton iconOnly />
       </div>
     </div>
