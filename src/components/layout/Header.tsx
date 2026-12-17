@@ -17,11 +17,11 @@ export function Header() {
         <MenuButton />
       </div>
       <svg className="corner" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-        <path d="M0 0H48V0.5A47.5 47.5 0 0 0 0.5 48H0Z" fill="#0E2F2A" />
+        <path d="M0 0H48V0.5A47.5 47.5 0 0 0 0.5 48H0Z" style={{ fill: "var(--spruce)" }} />
         <path
           d="M48 0.5A47.5 47.5 0 0 0 0.5 48"
           fill="none"
-          stroke="#31504A"
+          style={{ stroke: "var(--line-dark)" }}
           strokeWidth="1"
           vectorEffect="non-scaling-stroke"
         />
