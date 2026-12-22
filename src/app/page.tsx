@@ -22,7 +22,7 @@ export default function Home() {
       <Hero />
       <Section tone="stone"><h2>Find a product</h2><HomeSearch /></Section>
       <Section><h2>Product categories</h2><CategoryList /></Section>
-      <Section tone="stone"><AboutBlock withButton /></Section>
+      <Section tone="stone"><AboutBlock withButton summary /></Section>
       <Section>
         <h2>Featured products</h2>
         <ProductTable products={featured} />

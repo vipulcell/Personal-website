@@ -1,16 +1,16 @@
-import { Fragment } from "react";
 import Link from "next/link";
 
 export function Breadcrumbs({ trail }: { trail: { name: string; href?: string }[] }) {
   return (
     <nav className="crumbs" aria-label="Breadcrumb">
-      <Link href="/">Home</Link>
-      {trail.map((item) => (
-        <Fragment key={item.name}>
-          {" / "}
-          {item.href ? <Link href={item.href}>{item.name}</Link> : item.name}
-        </Fragment>
-      ))}
+      <ol>
+        <li><Link href="/">Home</Link></li>
+        {trail.map((item) => (
+          <li key={item.name}>
+            {item.href ? <Link href={item.href}>{item.name}</Link> : <span aria-current="page">{item.name}</span>}
+          </li>
+        ))}
+      </ol>
     </nav>
   );
 }

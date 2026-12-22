@@ -1,0 +1,142 @@
+.section {
+  position: relative;
+  height: 550vh;
+  background: transparent;
+  color: var(--spruce);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 0 2rem;
+  box-sizing: border-box;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.label {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.name {
+  background: none;
+  border: 0;
+  padding: 0.1em 0 3mm;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  font-size: clamp(1.05rem, min(2vw, 4.2vh), 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--spruce);
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+
+.name:hover {
+  opacity: 0.65;
+}
+
+.name[aria-current="true"] {
+  opacity: 1;
+}
+
+.circle {
+  position: relative;
+  width: min(72svh, 42vw, 40rem);
+  aspect-ratio: 1;
+  transform: translate(0.75cm, 0.75cm);
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+}
+
+.ring line {
+  stroke: var(--spruce);
+  stroke-width: 1.2;
+  opacity: 0.1;
+}
+
+.stage {
+  position: absolute;
+  inset: 24%;
+  will-change: transform;
+}
+
+.image {
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.image[data-active="true"] {
+  opacity: 1;
+}
+
+.right {
+  justify-self: center;
+}
+
+.name:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .sticky {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 0.5rem;
+    padding: 0 1.25rem;
+  }
+
+  .circle {
+    order: -1;
+    justify-self: center;
+    width: min(72vw, 38svh);
+  }
+
+  .label {
+    margin-bottom: 0.25rem;
+  }
+
+  .left,
+  .right {
+    transform: translateY(0.5in);
+  }
+
+  .name {
+    font-size: clamp(1rem, 3.2svh, 1.35rem);
+  }
+
+  .right {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name,
+  .image {
+    transition: none;
+  }
+}

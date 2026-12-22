@@ -10,7 +10,7 @@ const images = [
   { src: "/images/office-3.jpg", alt: "Empty office with a window" },
 ];
 
-export function OfficeGallery() {
+export function OfficeGallery({ showLocateLink = true }: { showLocateLink?: boolean }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [loaded, setLoaded] = useState<boolean[]>([]);
@@ -55,9 +55,11 @@ export function OfficeGallery() {
           />
         );
       })}
-      <div className="cover">
-        <a className="btn" href={mapUrl} target="_blank" rel="noopener noreferrer">Locate Us</a>
-      </div>
+      {showLocateLink ? (
+        <div className="cover">
+          <a className="btn" href={mapUrl} target="_blank" rel="noopener noreferrer">Locate Us</a>
+        </div>
+      ) : null}
       <div className="dots" role="group" aria-label="Choose image">
         {images.map((_, index) => (
           <button
