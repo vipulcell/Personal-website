@@ -79,18 +79,27 @@
 
 .stage {
   position: absolute;
-  inset: 24%;
-  will-change: transform;
+  inset: 12%;
+  width: 76%;
+  height: 76%;
 }
 
-.image {
-  object-fit: contain;
-  opacity: 0;
-  transition: opacity 0.2s;
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.image[data-active="true"] {
-  opacity: 1;
+.modelStatus {
+  position: absolute;
+  inset: 12%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  pointer-events: none;
 }
 
 .right {
@@ -135,8 +144,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .name,
-  .image {
+  .name {
     transition: none;
   }
 }

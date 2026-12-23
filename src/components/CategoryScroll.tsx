@@ -1,31 +1,60 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { categories } from "@/data/catalog";
 import styles from "./CategoryScroll.module.css";
 
-const IMAGE_DIR = "/circlecarosel";
-const CATEGORY_IMAGES = categories.map((category, index) => ({
+const CategoryModelCanvas = dynamic(() => import("./CategoryModelCanvas"), {
+  ssr: false,
+  loading: () => (
+    <p className={styles.modelStatus} role="status">
+      Loading 3D preview...
+    </p>
+  ),
+});
+
+const MODEL_DIR = "/category-models";
+const CATEGORY_MODELS = categories.map((category) => ({
   ...category,
-  image: `${IMAGE_DIR}/${String(index + 1).padStart(2, "0")}.png`,
+  model: `${MODEL_DIR}/${category.slug}.glb`,
 }));
+const CATEGORY_WEIGHTS = CATEGORY_MODELS.map(({ slug }) =>
+  ["food", "industrial", "reagents", "shellac"].includes(slug) ? 1.5 : 1,
+);
+const TOTAL_CATEGORY_WEIGHT = CATEGORY_WEIGHTS.reduce((total, weight) => total + weight, 0);
 const TICKS = Array.from({ length: 180 }, (_, index) => index * 2);
+
+function getCategoryProgress(progress: number) {
+  let weightedProgress = progress * TOTAL_CATEGORY_WEIGHT;
+
+  for (let index = 0; index < CATEGORY_WEIGHTS.length; index += 1) {
+    const weight = CATEGORY_WEIGHTS[index];
+    if (weightedProgress < weight || index === CATEGORY_WEIGHTS.length - 1) {
+      return {
+        index,
+        localProgress: Math.min(1, Math.max(0, weightedProgress / weight)),
+      };
+    }
+    weightedProgress -= weight;
+  }
+
+  return { index: CATEGORY_WEIGHTS.length - 1, localProgress: 1 };
+}
 
 export default function CategoryScroll() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
   const ticksRef = useRef<SVGGElement>(null);
+  const activeRef = useRef<number | null>(null);
+  const rotationRef = useRef({ angle: 0, previousAngle: 0 });
   const [active, setActive] = useState(0);
 
   useEffect(() => {
     const section = sectionRef.current;
     const ticks = ticksRef.current;
-    const stage = stageRef.current;
-    if (!section || !ticks || !stage) return;
+    if (!section || !ticks) return;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
     const update = () => {
@@ -39,14 +68,21 @@ export default function CategoryScroll() {
         (tick as SVGLineElement).style.opacity = index < filled ? "1" : "0.1";
       });
 
-      const scaled = progress * CATEGORY_IMAGES.length;
-      const index = Math.min(CATEGORY_IMAGES.length - 1, Math.floor(scaled));
-      setActive(index);
+      const { index, localProgress } = getCategoryProgress(progress);
+      const angle = localProgress * Math.PI * 2;
 
-      const local = Math.min(1, scaled - index);
-      stage.style.transform = reduceMotion.matches
-        ? "none"
-        : `rotate(${(local - 0.5) * 24}deg) scale(${0.96 + Math.sin(local * Math.PI) * 0.06})`;
+      if (activeRef.current === null) {
+        activeRef.current = index;
+        rotationRef.current.angle = angle;
+        setActive(index);
+      } else if (activeRef.current !== index) {
+        rotationRef.current.previousAngle = index > activeRef.current ? Math.PI * 2 : 0;
+        rotationRef.current.angle = angle;
+        activeRef.current = index;
+        setActive(index);
+      } else {
+        rotationRef.current.angle = angle;
+      }
     };
 
     const requestUpdate = () => {
@@ -68,8 +104,11 @@ export default function CategoryScroll() {
     if (!section) return;
     const { top, height } = section.getBoundingClientRect();
     const distance = height - window.innerHeight;
+    const precedingWeight = CATEGORY_WEIGHTS.slice(0, index).reduce((total, weight) => total + weight, 0);
+    const categoryProgress =
+      (precedingWeight + CATEGORY_WEIGHTS[index] / 2) / TOTAL_CATEGORY_WEIGHT;
     window.scrollTo({
-      top: window.scrollY + top + ((index + 0.5) / CATEGORY_IMAGES.length) * distance,
+      top: window.scrollY + top + categoryProgress * distance,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   };
@@ -80,7 +119,7 @@ export default function CategoryScroll() {
         <div className={styles.left}>
           <p className={styles.label}>Categories</p>
           <ul className={styles.list}>
-            {CATEGORY_IMAGES.map((category, index) => (
+            {CATEGORY_MODELS.map((category, index) => (
               <li key={category.slug}>
                 <button
                   type="button"
@@ -103,26 +142,17 @@ export default function CategoryScroll() {
               ))}
             </g>
           </svg>
-          <div ref={stageRef} className={styles.stage}>
-            {CATEGORY_IMAGES.map((category, index) => (
-              <Image
-                key={category.slug}
-                src={category.image}
-                alt={index === active ? category.name : ""}
-                fill
-                sizes="(max-width: 767px) 50vw, 25vw"
-                loading={index === active ? "eager" : "lazy"}
-                className={styles.image}
-                data-active={index === active}
-              />
-            ))}
-          </div>
+          <CategoryModelCanvas
+            src={CATEGORY_MODELS[active].model}
+            label={CATEGORY_MODELS[active].name}
+            rotation={rotationRef}
+          />
         </div>
 
         <div className={styles.right}>
           <Link
-            href={`/products/${CATEGORY_IMAGES[active].slug}`}
-            aria-label={`Browse products in ${CATEGORY_IMAGES[active].name}`}
+            href={`/products/${CATEGORY_MODELS[active].slug}`}
+            aria-label={`Browse products in ${CATEGORY_MODELS[active].name}`}
           >
             Browse Category
           </Link>
